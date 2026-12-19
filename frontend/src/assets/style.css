@@ -1,0 +1,16 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #cb9b32;
+    color: #eeeeee;
+    overflow-x: hidden;
+}
+
+button {
+    background-color: #cb9b32;
+}
+
+button:hover {
+    color: #eeeeee;
+    background-color: #1e1a47;
+}

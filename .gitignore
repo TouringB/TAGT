@@ -1,0 +1,30 @@
+# Virtual environments (match common naming conventions)
+venv/
+.venv/
+
+# Python bytecode (compiled files)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment variables / secrets
+.env
+
+
+.vscode
+
+# Monster initalization
+/backend/init_monster_table.py
+/backend/monsters.json
+backend/11\ monsters.json
+/backend/reg_testing.py
+/backend/reg_experiments.csv
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

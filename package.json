@@ -1,0 +1,23 @@
+{
+  "name": "f26-capstone-mwbradley",
+  "version": "1.0.0",
+  "description": "**Student:** mwbradley",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ksu-cs-projects-2026-2027/f26-capstone-mwbradley.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ksu-cs-projects-2026-2027/f26-capstone-mwbradley/issues"
+  },
+  "homepage": "https://github.com/ksu-cs-projects-2026-2027/f26-capstone-mwbradley#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11"
+  }
+}
