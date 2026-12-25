@@ -73,7 +73,8 @@ def create_campaign(campaign: schemas.UserCampaignCreate, username=Depends(auth.
     user = crud.get_user(db, username)
 
     if user is None:
-        return {"error": "User not found"}
+        raise HTTPException(404, "User not found")
+        # return {"error": "User not found"}
 
     existing_campaign = crud.get_campaign(db, campaign.title)
     if existing_campaign:
@@ -170,7 +171,8 @@ def get_campaigns(username=Depends(auth.get_current_user), db: Session = Depends
     """ Returns all campaigns from a user to display on the campaign dashboard """
     user = crud.get_user(db, username)
     if user is None:
-        return {"error": "User not found"}
+        raise HTTPException(404, "User not found")
+        # return {"error": "User not found"}
 
     campaigns = crud.get_campaigns(db, user.user_id)
     return {
@@ -307,20 +309,24 @@ def get_maps(campaign_id: int, username=Depends(auth.get_current_user), db: Sess
 
 @app.post("/delete-campaign/{campaign_id}")
 def delete_campaign(campaign_id: int, campaign: schemas.UserCampaignDelete, username=Depends(auth.get_current_user), db: Session = Depends(get_db)):
-    """ Delete given campaign """
+    """ Delete a campaign if user is DM || Removes membership is user is Player """
     user = crud.get_user(db, username)
     if user is None:
         return {"error": "User not found", "redirectUrl": "/login"}
 
-    crud.delete_campaign(db, campaign_id, campaign.title)
+    
+    if campaign.role == 'DUNGEON MASTER':
+        crud.delete_campaign(db, campaign_id, campaign.title)
+    elif campaign.role == 'PLAYER':
+        crud.remove_campaign(db, user, campaign_id, campaign.title)
 
-@app.post("/remove-campaign/{campaign_id}")
-def delete_joined_campaign(campaign_id: int, campaign: schemas.UserCampaignDelete, username=Depends(auth.get_current_user), db: Session = Depends(get_db)):
-    user = crud.get_user(db, username)
-    if user is None:
-        return {"error": "User not found", "redirectUrl": "/login"}
+# @app.post("/remove-campaign/{campaign_id}")
+# def delete_joined_campaign(campaign_id: int, campaign: schemas.UserCampaignDelete, username=Depends(auth.get_current_user), db: Session = Depends(get_db)):
+#     user = crud.get_user(db, username)
+#     if user is None:
+#         return {"error": "User not found", "redirectUrl": "/login"}
 
-    crud.remove_campaign(db, user, campaign_id, campaign.title)
+#     crud.remove_campaign(db, user, campaign_id, campaign.title)
 
 @app.post("/delete-character")
 def delete_character(character: schemas.CharacterDelete, username=Depends(auth.get_current_user), db: Session = Depends(get_db)):

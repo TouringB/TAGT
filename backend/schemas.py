@@ -34,6 +34,7 @@ class UserCampaignCreate(BaseModel):
 
 class UserCampaignDelete(BaseModel):
     title: str
+    role: str
 
 class UserCampaign(UserCampaignCreate):
     campaign_id: int
