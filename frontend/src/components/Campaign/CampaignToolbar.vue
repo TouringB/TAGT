@@ -65,10 +65,6 @@ function handleSessionClick() {
 </template>
 
 <style scoped>
-/* .toolbar {
-    color: #eeeeee
-} */
-
 .toolbar button {
     height: 17%;
 }

@@ -43,17 +43,6 @@ def create_access_token(data: dict) -> str:
     encoded_jwt = jwt.encode(to_encode, settings.secret_key, algorithm=settings.algorithm)
     return encoded_jwt
 
-# def get_current_user(token: str):
-#     """Decode the JWT token and return the current user."""
-#     try:
-#         payload = jwt.decode(token, settings.secret_key, algorithms=settings.algorithm)
-#         username: str = payload.get("sub")
-#         if username is None:
-#             raise ValueError("Invalid token")
-#         return username
-#     except Exception as e:
-#         raise ValueError("Invalid token") from e
-
 def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)):
     """ Decode the JWT token and return the current username. Also written by ChatGPT """
     token = credentials.credentials

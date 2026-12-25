@@ -21,8 +21,6 @@ function handleDisplay() {
 <style scoped>
 .container {
     position: absolute;
-    /* top: 1rem; */
-    /* left: 12.7vw; */
     display: flex;
     flex-direction: column;
     gap: 0.5rem;

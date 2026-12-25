@@ -9,7 +9,6 @@ import { useBannerTimer } from '@/services/timer';
 
 const router = useRouter()
 const { startBannerTimer } = useBannerTimer()
-//
 
 const isLoading = ref(false)
 const isPopupOpen = ref(false)

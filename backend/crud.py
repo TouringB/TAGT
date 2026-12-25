@@ -78,32 +78,6 @@ def create_npc(db: Session, character: schemas.NPCCreate, user_id: int):
 
     return db_character
 
-# def upload_map(db: Session, campaign_id: int, user_id: int, map_file: UploadFile):
-#     """ Uploads a map to a particular campaign """
-#     campaign = db.query(models.Campaigns).filter(models.Campaigns.campaign_id == campaign_id, models.Campaigns.owner_id == user_id).first()
-#     if campaign is None:
-#         return None
-
-#     filename = map_file.filename
-
-#     file_path = UPLOAD_DIR / filename
-
-#     with file_path.open("wb") as buffer:
-#         content = map_file.file.read()
-#         buffer.write(content)
-
-#     new_map = models.Maps(
-#         campaign_id=campaign_id,
-#         name=filename,
-#         file_path=str(file_path),
-#     )
-    
-#     db.add(new_map)
-#     db.commit()
-#     db.refresh(new_map)
-
-#     return new_map
-
 def upload_map(db: Session, campaign_id: int, user_id: int, map_file: UploadFile, width: int, height: int, z_index: int, fog_enabled: bool):
     """ Uploads a map to a particular campaign """
     campaign = db.query(models.Campaigns).filter(models.Campaigns.campaign_id == campaign_id, models.Campaigns.owner_id == user_id).first()
@@ -133,17 +107,6 @@ def upload_map(db: Session, campaign_id: int, user_id: int, map_file: UploadFile
     db.refresh(new_map)
 
     return new_map
-
-    # map_id: Mapped[int] = mapped_column(primary_key=True)
-    # campaign_id: Mapped[int] = mapped_column(ForeignKey("campaigns.campaign_id", ondelete="CASCADE"), nullable=False)
-    # name: Mapped[str] = mapped_column(String(100), nullable=False)
-    # file_path: Mapped[str] = mapped_column(String(255), nullable=False)
-    # width: Mapped[int | None] = mapped_column()
-    # height: Mapped[int | None] = mapped_column()
-    # created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
-    # updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
-    # z_index: Mapped[int] = mapped_column()
-    # fog_enabled: Mapped[bool] = mapped_column()
 
 def add_player(db: Session, user_id: int, invite_code: str):
     """ Verifies campaign and invite code, then gives player permission to join """
@@ -350,10 +313,6 @@ def get_campaigns(db: Session, user_id: int):
 
     return owned_campaigns, joined_campaigns
 
-# def get_campaign_role(db: Session, campaign_id: int, user):
-#     role = select(models.CampaignMembers.role).where(models.CampaignMembers.campaign_id == campaign_id, models.CampaignMembers.user_id == user.user_id)
-#     return db.scalar(role)
-
 def get_latest_map(db: Session, campaign_id: int):
     """ Gets the maps that are connected to a specific campaign """
     return db.query(models.Maps).filter(
@@ -379,12 +338,6 @@ def get_session_messages(db: Session, session_id: int):
 
 def get_session(db: Session, campaign_id: int):
     return db.query(models.CampaignSessions).filter(models.CampaignSessions.campaign_id == campaign_id).first()
-
-# Should i use a schema for a campaign member for verification??
-# def validate_campaign_member(db: Session, campaign_id: int, campaign_member_id: int):
-#     """ Validates a user, returns a bool if they are in the campaign """
-#     return db.query(models.Campaigns).filter(
-#         models.Campaigns.campaign_member_id == campaign_member_id, models.Campaigns.campaign_id == campaign_id).exists().scalar()
 
 def validate_campaign_member(db: Session, campaign_id: int, user_id: int):
     """ Checks CamapaignMembers for a matching credentials, returns true or false """
